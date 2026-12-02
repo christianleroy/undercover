@@ -1,6 +1,6 @@
 # Status
 
-The claims pilot is being built from `docs/PLAN.md`. Phases 1 to 3 of 6 are done.
+The claims pilot is being built from `docs/PLAN.md`. Phases 1 to 4 of 6 are done.
 
 ## What's built
 
@@ -11,8 +11,11 @@ The claims pilot is being built from `docs/PLAN.md`. Phases 1 to 3 of 6 are done
   - It reads its instructions from the backend (`backend/instructions.md`, served by `get_instructions`).
   - It has six tools, each a backend operation: `get_claim`, `get_policy`, `get_claim_history`, `get_policy_wording`, `record_decision` and `pay_claim`. It has no tool to sign off.
   - It posts a step to the backend for each tool it uses and each message it writes.
-- `dashboard/`: still the skeleton page that shows whether the backend is up.
-- `e2e/`: one test of that page.
+- `dashboard/`: React, Vite and TypeScript, styled from `docs/BRAND.md` in light and dark mode.
+  - The queue (`/`) shows the count of claims in each status and every claim in queue order with its status and decision. It refreshes every 2 seconds.
+  - The agent's instructions (`/instructions`) are shown read only.
+  - A claim's page (`/claims/<id>`) is a placeholder for now.
+- `e2e/`: Playwright tests of the queue and the instructions. They run on their own servers (backend on port 8001, dashboard on 5174) and their own database, `backend/undercover-e2e.db`, rebuilt each run. So `npm run e2e` never changes the data in `npm run dev` and can run alongside it.
 
 ## How to run it
 

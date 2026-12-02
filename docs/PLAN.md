@@ -169,12 +169,12 @@ Each part has its tests beside it, as the skeleton does now (`backend/tests/`, `
 - The instructions page: the instructions as plain, read-only text.
 - The end-to-end setup from key decision 11. The dashboard's proxy reads `BACKEND_URL` and falls back to port 8000. This replaces the skeleton's health page and its tests. The `/api/health` route stays.
 
-- [ ] Vitest tests render the queue from a stubbed API, with status labels, counts and amounts such as $1,150.00, and render the instructions page. `npm run check:ts` passes, with coverage of 80% or more.
-- [ ] A Playwright test shows the queue with 25 claims, CLM-1001 first and a Waiting count of 25. Clicking a row opens `/claims/<id>`.
-- [ ] A Playwright test shows the instructions page with the instructions and no input, textarea or button.
-- [ ] `npm run e2e` passes while `npm run dev` is up, and the dev database is unchanged afterwards: `GET /api/claims` returns the same statuses before and after.
-- [ ] With the Playwright MCP server, screenshots of the queue in light and dark mode show the brand: page backgrounds `#F0F4F5` and `#04232E`, Instrument Sans and JetBrains Mono in the computed styles, panels without borders, and no console errors.
-- [ ] With the Playwright MCP server, starting a claim by curl changes its status on the open queue without a reload.
+- [x] Vitest tests render the queue from a stubbed API, with status labels, counts and amounts such as $1,150.00, and render the instructions page. `npm run check:ts` passes, with coverage of 80% or more.
+- [x] A Playwright test shows the queue with 25 claims, CLM-1001 first and a Waiting count of 25. Clicking a row opens `/claims/<id>`.
+- [x] A Playwright test shows the instructions page with the instructions and no input, textarea or button.
+- [x] `npm run e2e` passes while `npm run dev` is up, and the dev database is unchanged afterwards: `GET /api/claims` returns the same statuses before and after.
+- [x] With the Playwright MCP server, screenshots of the queue in light and dark mode show the brand: page backgrounds `#F0F4F5` and `#04232E`, Instrument Sans and JetBrains Mono in the computed styles, panels without borders, and no console errors.
+- [x] With the Playwright MCP server, starting a claim by curl changes its status on the open queue without a reload.
 
 ## Phase 5: Dashboard, the claim page
 
