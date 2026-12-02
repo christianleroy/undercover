@@ -192,7 +192,7 @@ it("says when an approval was never paid", async () => {
   const decision = within(
     await screen.findByRole("region", { name: "Decision" }),
   );
-  expect(decision.getByText("Not paid.")).toBeDefined();
+  expect(decision.getByText("Not paid yet.")).toBeDefined();
   expect(
     panel("The agent's work").getByText("No steps recorded."),
   ).toBeDefined();

@@ -56,7 +56,7 @@ export function DecisionPanel({ claim, onSignedOff }: Readonly<Props>) {
         </div>
       )}
       {approved && !payment && claim.status === "decided" && (
-        <p className="payment">Not paid.</p>
+        <p className="payment">Not paid yet.</p>
       )}
     </section>
   );
