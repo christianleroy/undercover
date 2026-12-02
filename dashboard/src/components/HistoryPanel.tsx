@@ -3,11 +3,9 @@ import { api } from "../api";
 import { day, label, money } from "../format";
 import { usePoll } from "../usePoll";
 
-const once = () => null;
-
 export function HistoryPanel({ customerId }: Readonly<{ customerId: string }>) {
   const load = useCallback(() => api.history(customerId), [customerId]);
-  const { data: history } = usePoll(load, once);
+  const { data: history } = usePoll(load, null);
 
   return (
     <section className="panel" aria-labelledby="history">

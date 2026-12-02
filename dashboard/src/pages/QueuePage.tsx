@@ -11,10 +11,8 @@ const STATUSES: Status[] = [
   "decided",
 ];
 
-const every2Seconds = () => 2000;
-
 export function QueuePage() {
-  const { data: claims, error } = usePoll(api.claims, every2Seconds);
+  const { data: claims, error } = usePoll(api.claims, 2000);
 
   return (
     <>

@@ -3,8 +3,6 @@ import { api } from "../api";
 import { money } from "../format";
 import { usePoll } from "../usePoll";
 
-const once = () => null;
-
 interface Props {
   claimId: string;
   payout: number;
@@ -12,7 +10,7 @@ interface Props {
 }
 
 export function SignOff({ claimId, payout, onSignedOff }: Readonly<Props>) {
-  const { data: handlers } = usePoll(api.handlers, once);
+  const { data: handlers } = usePoll(api.handlers, null);
   const [handlerId, setHandlerId] = useState("");
   const [error, setError] = useState("");
 

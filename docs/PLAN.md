@@ -190,7 +190,7 @@ Each part has its tests beside it, as the skeleton does now (`backend/tests/`, `
   - The decision panel: outcome, payout, reason and policy section, then the payment. It shows when the claim was paid and who signed off, or that the payment is waiting for sign-off.
   - The agent's activity: each step with its time, and for each tool step its inputs and result, folded away until opened.
 
-  The page refreshes every second while the claim is waiting or in progress.
+  The page refreshes every second while it's open. (The plan first said only while the claim is waiting or in progress. But the agent pays and writes its summary after it records the decision, so the page has to keep refreshing past that point, and this also picks up a sign-off made on another screen.)
 - Sign-off: while the claim is waiting for sign-off, a handler is chosen from the list and "Sign off and pay $1,250.00" releases the payment.
 - An unknown claim id shows "No claim CLM-9999".
 

@@ -3,11 +3,9 @@ import { api } from "../api";
 import { day, label, money } from "../format";
 import { usePoll } from "../usePoll";
 
-const once = () => null;
-
 export function PolicyPanel({ policyId }: Readonly<{ policyId: string }>) {
   const load = useCallback(() => api.policy(policyId), [policyId]);
-  const { data: policy } = usePoll(load, once);
+  const { data: policy } = usePoll(load, null);
 
   return (
     <section className="panel" aria-labelledby="policy">

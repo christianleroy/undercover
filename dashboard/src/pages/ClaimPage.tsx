@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { Link, useParams } from "react-router";
-import { api, type Claim, type Step } from "../api";
+import { api } from "../api";
 import { ActivityList } from "../components/ActivityList";
 import { DecisionPanel } from "../components/DecisionPanel";
 import { HistoryPanel } from "../components/HistoryPanel";
@@ -8,17 +8,6 @@ import { PolicyPanel } from "../components/PolicyPanel";
 import { StatusBadge } from "../components/StatusBadge";
 import { day, label, money } from "../format";
 import { usePoll } from "../usePoll";
-
-interface Loaded {
-  claim: Claim;
-  steps: Step[];
-}
-
-/** Refresh every second until the agent has finished with the claim. */
-function everySecondWhileLive(loaded: Loaded | undefined) {
-  const status = loaded?.claim.status;
-  return status === "awaiting_sign_off" || status === "decided" ? null : 1000;
-}
 
 export function ClaimPage() {
   const { claimId = "" } = useParams();
@@ -29,7 +18,9 @@ export function ClaimPage() {
       ),
     [claimId],
   );
-  const { data, error, reload } = usePoll(load, everySecondWhileLive);
+  // Every second for as long as the page is open: the agent pays and sums up
+  // after it decides, and a handler may sign off from another screen.
+  const { data, error, reload } = usePoll(load, 1000);
 
   if (!data) {
     return (

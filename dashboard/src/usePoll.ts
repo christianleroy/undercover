@@ -6,23 +6,28 @@ interface Polled<T> {
 }
 
 /**
- * Load data now, then again every so many milliseconds. `every` sees the
- * latest data and returns the interval, or null to stop polling.
+ * Load data now and again every `everyMs`, or just once when it's null.
+ * A response that arrives after a newer one is dropped.
  */
 export function usePoll<T>(
   load: () => Promise<T>,
-  every: (latest: T | undefined) => number | null,
+  everyMs: number | null,
 ): Polled<T> & { reload: () => void } {
   const [polled, setPolled] = useState<Polled<T>>({});
   const [version, setVersion] = useState(0);
-  const everyMs = every(polled.data);
 
   useEffect(() => {
     let live = true;
+    let sent = 0;
+    let shown = 0;
     const tick = () => {
+      const request = ++sent;
       load().then(
         (data) => {
-          if (live) setPolled({ data });
+          if (live && request > shown) {
+            shown = request;
+            setPolled({ data });
+          }
         },
         (error: unknown) => {
           const message =
