@@ -18,6 +18,8 @@ def test_queue_lists_every_claim_in_order(client):
         "submitted_on": "2026-06-24",
         "summary": "Flight home canceled by the airline, rebooked the next morning",
         "status": "waiting",
+        "outcome": None,
+        "payout": None,
     }
 
 

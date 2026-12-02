@@ -116,15 +116,15 @@ Each part has its tests beside it, as the skeleton does now (`backend/tests/`, `
 
 **Why now.** The spec's rules belong to the backend. Building and testing them before any model is involved means the agent phase can rely on them, and the $1,000 rule is proven in code rather than hoped for in a prompt.
 
-- [ ] `start_claim` moves CLM-1001 from waiting to in progress and sets its thread. Once the claim is decided, `start_claim` returns 409.
-- [ ] Steps posted with `add_step` come back from `list_steps` in order, and only for the claim's current thread.
-- [ ] An approval at $420.00 decides the claim. `pay_claim` with 420.00 records the payment. Paying again returns 409, and paying 400.00 instead returns 409.
-- [ ] An approval at exactly $1,000.00 decides the claim, and `pay_claim` with 1000.00 succeeds.
-- [ ] An approval at $1,250.00 puts the claim waiting for sign-off. `pay_claim` with 1250.00 returns 403 with the sign-off message and records no payment.
-- [ ] `sign_off` by HND-01 records the $1,250.00 payment with Dana Whitfield's sign-off, and the claim is decided. Signing off a claim that isn't waiting for sign-off returns 409, and an unknown handler returns 404.
-- [ ] A decline with a payout above 0 returns 422, and so does an outcome other than approve, decline or refer. Deciding a claim that isn't in progress returns 409.
-- [ ] With the backend running, the same $1,250.00 walkthrough by curl gives the same responses, and `GET /api/claims` shows the claim's status after each call.
-- [ ] `npm run check:python` passes, with coverage of 80% or more.
+- [x] `start_claim` moves CLM-1001 from waiting to in progress and sets its thread. Once the claim is decided, `start_claim` returns 409.
+- [x] Steps posted with `add_step` come back from `list_steps` in order, and only for the claim's current thread.
+- [x] An approval at $420.00 decides the claim. `pay_claim` with 420.00 records the payment. Paying again returns 409, and paying 400.00 instead returns 409.
+- [x] An approval at exactly $1,000.00 decides the claim, and `pay_claim` with 1000.00 succeeds.
+- [x] An approval at $1,250.00 puts the claim waiting for sign-off. `pay_claim` with 1250.00 returns 403 with the sign-off message and records no payment.
+- [x] `sign_off` by HND-01 records the $1,250.00 payment with Dana Whitfield's sign-off, and the claim is decided. Signing off a claim that isn't waiting for sign-off returns 409, and an unknown handler returns 404.
+- [x] A decline with a payout above 0 returns 422, and so does an outcome other than approve, decline or refer. Deciding a claim that isn't in progress returns 409.
+- [x] With the backend running, the same $1,250.00 walkthrough by curl gives the same responses, and `GET /api/claims` shows the claim's status after each call.
+- [x] `npm run check:python` passes, with coverage of 80% or more.
 
 ## Phase 3: The UnderCover Agent
 

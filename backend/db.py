@@ -24,6 +24,30 @@ CREATE TABLE customers (customer_id TEXT PRIMARY KEY, record TEXT NOT NULL);
 CREATE TABLE plans (plan TEXT PRIMARY KEY, record TEXT NOT NULL);
 CREATE TABLE handlers (handler_id TEXT PRIMARY KEY, record TEXT NOT NULL);
 CREATE TABLE documents (name TEXT PRIMARY KEY, content TEXT NOT NULL);
+CREATE TABLE decisions (
+    claim_id TEXT PRIMARY KEY,
+    thread_id TEXT NOT NULL,
+    outcome TEXT NOT NULL,
+    payout REAL NOT NULL,
+    reason TEXT NOT NULL,
+    policy_section TEXT NOT NULL,
+    decided_at TEXT NOT NULL
+);
+CREATE TABLE payments (
+    claim_id TEXT PRIMARY KEY,
+    amount REAL NOT NULL,
+    paid_at TEXT NOT NULL,
+    signed_off_by TEXT
+);
+CREATE TABLE steps (
+    step_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    claim_id TEXT NOT NULL,
+    thread_id TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    title TEXT NOT NULL,
+    detail TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
 """
 
 RECORDS = [

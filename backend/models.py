@@ -1,10 +1,59 @@
 """The shapes of the UnderCover API's requests and responses."""
 
-from typing import Literal
+from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, model_validator
 
 Status = Literal["waiting", "in_progress", "awaiting_sign_off", "decided"]
+Outcome = Literal["approve", "decline", "refer"]
+Money = Annotated[float, Field(ge=0)]
+
+
+class StartClaim(BaseModel):
+    thread_id: str
+
+
+class NewStep(BaseModel):
+    thread_id: str
+    kind: Literal["tool", "message"]
+    title: str
+    detail: str
+
+
+class Step(NewStep):
+    step_id: int
+    created_at: str
+
+
+class NewDecision(BaseModel):
+    outcome: Outcome
+    payout: Money
+    reason: str
+    policy_section: str
+
+    @model_validator(mode="after")
+    def pays_only_on_approval(self) -> Self:
+        if self.outcome != "approve" and self.payout > 0:
+            raise ValueError("Only an approval has a payout")
+        return self
+
+
+class Decision(NewDecision):
+    decided_at: str
+
+
+class NewPayment(BaseModel):
+    amount: Money
+
+
+class SignOff(BaseModel):
+    handler_id: str
+
+
+class Payment(BaseModel):
+    amount: float
+    paid_at: str
+    signed_off_by: str | None
 
 
 class ClaimSummary(BaseModel):
@@ -15,6 +64,8 @@ class ClaimSummary(BaseModel):
     submitted_on: str
     summary: str
     status: Status
+    outcome: Outcome | None
+    payout: float | None
 
 
 class ClaimItem(BaseModel):
@@ -44,6 +95,9 @@ class Claim(BaseModel):
     amount_claimed: float
     documents: list[ClaimDocument]
     status: Status
+    thread_id: str | None
+    decision: Decision | None
+    payment: Payment | None
 
 
 class Trip(BaseModel):
