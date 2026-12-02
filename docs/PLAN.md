@@ -208,13 +208,13 @@ Each part has its tests beside it, as the skeleton does now (`backend/tests/`, `
 
 **Why.** Phases 1 to 5 test every part with a stub model. This phase checks that the parts work together with a real model on all 25 claims, and that the rules hold when the model is the one acting.
 
-- [ ] After `uv run -m backend.seed`, with `npm run dev` up, CLM-1001's page is open in the Playwright MCP server while `uv run -m agent CLM-1001` runs. Screenshots show steps appearing during the run and the decision at the end.
-- [ ] `uv run -m agent` works the other 24 claims in queue order. Afterwards no claim is waiting or in progress.
-- [ ] A check through the API confirms three things. Every claim has a decision with a reason of two or three sentences and a policy section. Every approval up to $1,000 has a payment. Every approval over $1,000 is waiting for sign-off with no payment.
-- [ ] In the Playwright MCP server, one claim that is waiting for sign-off is signed off in the dashboard and then shows as paid and decided.
-- [ ] `git grep -n "evals" -- backend agent dashboard` finds nothing.
-- [ ] `docs/STATUS.md` says what's built and lists the commands: `npm run dev`, `uv run -m agent`, `uv run -m agent CLM-1001`, `uv run -m backend.seed` and `npm run check`.
-- [ ] `npm run check` passes.
+- [x] After `uv run -m backend.seed`, with `npm run dev` up, CLM-1001's page is open in the Playwright MCP server while `uv run -m agent CLM-1001` runs. Screenshots show steps appearing during the run and the decision at the end.
+- [x] `uv run -m agent` works the other 24 claims in queue order. Afterwards no claim is waiting or in progress.
+- [x] A check through the API confirms three things. Every claim has a decision with a reason of two or three sentences and a policy section. Every approval up to $1,000 has a payment. Every approval over $1,000 is waiting for sign-off with no payment.
+- [x] In the Playwright MCP server, one claim that is waiting for sign-off is signed off in the dashboard and then shows as paid and decided.
+- [x] `git grep -n "evals" -- backend agent dashboard` finds nothing.
+- [x] `docs/STATUS.md` says what's built and lists the commands: `npm run dev`, `uv run -m agent`, `uv run -m agent CLM-1001`, `uv run -m backend.seed` and `npm run check`.
+- [x] `npm run check` passes.
 
 ---
 

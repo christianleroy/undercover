@@ -1,6 +1,6 @@
 # Status
 
-The claims pilot is being built from `docs/PLAN.md`. Phases 1 to 5 of 6 are done.
+The claims pilot is built: all six phases of `docs/PLAN.md` are done.
 
 ## What's built
 
@@ -11,6 +11,7 @@ The claims pilot is being built from `docs/PLAN.md`. Phases 1 to 5 of 6 are done
   - It reads its instructions from the backend (`backend/instructions.md`, served by `get_instructions`).
   - It has six tools, each a backend operation: `get_claim`, `get_policy`, `get_claim_history`, `get_policy_wording`, `record_decision` and `pay_claim`. It has no tool to sign off.
   - It posts a step to the backend for each tool it uses and each message it writes.
+  - It retries a rate-limited model call for up to about a minute. OpenRouter limits new accounts to 20 requests a minute, and a claim takes about five, so a run of the whole queue on a new account goes at about four claims a minute.
 - `dashboard/`: React, Vite and TypeScript, styled from `docs/BRAND.md` in light and dark mode.
   - The queue (`/`) shows the count of claims in each status and every claim in queue order with its status and decision. It refreshes every 2 seconds.
   - The agent's instructions (`/instructions`) are shown read only.
@@ -25,3 +26,9 @@ The claims pilot is being built from `docs/PLAN.md`. Phases 1 to 5 of 6 are done
 - `uv run -m agent` works every waiting claim in queue order, and `uv run -m agent CLM-1001` works one claim. The backend must be running (`npm run dev`). Each prints the outcome and the agent's summary. A claim left in progress by a run that stopped partway can be worked again by its id.
 - `uv run -m backend.seed` rebuilds the database from `data/`, which resets the queue.
 - `npm run check` runs every check.
+
+## Not built yet
+
+- The agent works from the policy wording alone, as the spec asks for the pilot, so claims that need the claims manual may come out differently from a handler's decision.
+- Nothing scores the agent against the handlers' decisions in `data/evals/`, and nothing in the product reads that folder.
+- There is no sign-in, so anyone at the dashboard can sign off, and any program that can reach the backend can call `sign_off`. The agent can't, because it has no tool for it.
