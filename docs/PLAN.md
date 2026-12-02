@@ -149,14 +149,14 @@ Each part has its tests beside it, as the skeleton does now (`backend/tests/`, `
 
 **Why this way.** The tools mirror the API, the rules live in the backend, and the instructions are served from one place. A tool returns refusals rather than raising them, so the agent hears "needs a handler's sign-off" as a result it can report.
 
-- [ ] Tests use a stub model only, against the backend in-process (`TestClient`), as the skeleton's tests do.
-- [ ] A test confirms the agent has exactly the six tools, with no `start_claim`, `add_step` or `sign_off`.
-- [ ] A stub run of CLM-1001 reads the claim, policy, history and wording, records an approval of $420.00 and pays it. The claim is decided, the payment is recorded, and `list_steps` shows the steps in order, ending with the agent's reply.
-- [ ] A stub run that approves CLM-1003 at $1,250.00 and calls `pay_claim` gets the sign-off refusal back as the tool's result. The run finishes, no payment is recorded and the claim is waiting for sign-off.
-- [ ] A test confirms the system prompt is whatever `get_instructions` returns.
-- [ ] Tests of the command line confirm that `uv run -m agent` works only waiting claims, in queue order. Running `uv run -m agent CLM-1001` on a decided claim prints the backend's reason.
-- [ ] With `npm run dev` running, `uv run -m agent CLM-1001` with the real model prints a decision. `GET /api/claims/CLM-1001` shows that decision, with a reason of two or three sentences and a policy section, and `GET /api/claims/CLM-1001/steps` lists the run's steps.
-- [ ] `npm run check:python` passes, with coverage of 80% or more.
+- [x] Tests use a stub model only, against the backend in-process (`TestClient`), as the skeleton's tests do.
+- [x] A test confirms the agent has exactly the six tools, with no `start_claim`, `add_step` or `sign_off`.
+- [x] A stub run of CLM-1001 reads the claim, policy, history and wording, records an approval of $420.00 and pays it. The claim is decided, the payment is recorded, and `list_steps` shows the steps in order, ending with the agent's reply.
+- [x] A stub run that approves CLM-1003 at $1,250.00 and calls `pay_claim` gets the sign-off refusal back as the tool's result. The run finishes, no payment is recorded and the claim is waiting for sign-off.
+- [x] A test confirms the system prompt is whatever `get_instructions` returns.
+- [x] Tests of the command line confirm that `uv run -m agent` works only waiting claims, in queue order. Running `uv run -m agent CLM-1001` on a decided claim prints the backend's reason.
+- [x] With `npm run dev` running, `uv run -m agent CLM-1001` with the real model prints a decision. `GET /api/claims/CLM-1001` shows that decision, with a reason of two or three sentences and a policy section, and `GET /api/claims/CLM-1001/steps` lists the run's steps.
+- [x] `npm run check:python` passes, with coverage of 80% or more.
 
 ## Phase 4: Dashboard, the queue and the instructions
 

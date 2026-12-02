@@ -3,6 +3,7 @@
 import json
 import sqlite3
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Annotated, Any
 
 from fastapi import Depends, FastAPI, HTTPException
@@ -14,6 +15,7 @@ from backend.models import (
     ClaimSummary,
     Decision,
     Handler,
+    Instructions,
     NewDecision,
     NewPayment,
     NewStep,
@@ -28,6 +30,8 @@ from backend.models import (
 app = FastAPI(title="UnderCover")
 
 Db = Annotated[sqlite3.Connection, Depends(connect)]
+
+INSTRUCTIONS = Path(__file__).with_name("instructions.md")
 
 CLAIMS = """
 SELECT claims.claim_id, claims.status, claims.thread_id, claims.record,
@@ -155,6 +159,12 @@ def get_policy_wording(db: Db) -> PolicyWording:
     documents = dict(db.execute("SELECT name, content FROM documents").fetchall())
     version = json.loads(documents["company"])["policy_wording_version"]
     return PolicyWording(version=version, wording=documents["policy_wording"])
+
+
+@app.get("/api/instructions", operation_id="get_instructions")
+def get_instructions() -> Instructions:
+    """Get the UnderCover Agent's instructions."""
+    return Instructions(instructions=INSTRUCTIONS.read_text(encoding="utf-8"))
 
 
 @app.get("/api/handlers", operation_id="list_handlers")

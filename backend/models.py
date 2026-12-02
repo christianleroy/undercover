@@ -160,3 +160,7 @@ class Handler(BaseModel):
 class PolicyWording(BaseModel):
     version: str
     wording: str
+
+
+class Instructions(BaseModel):
+    instructions: str
