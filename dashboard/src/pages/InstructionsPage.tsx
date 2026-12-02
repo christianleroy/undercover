@@ -1,8 +1,10 @@
 import { api } from "../api";
 import { usePoll } from "../usePoll";
 
+const once = () => null;
+
 export function InstructionsPage() {
-  const { data, error } = usePoll(api.instructions, null);
+  const { data, error } = usePoll(api.instructions, once);
 
   return (
     <>

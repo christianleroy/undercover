@@ -225,12 +225,21 @@ th {
   font-weight: 600;
 }
 
-tbody tr:nth-child(odd) {
+tbody tr:nth-child(odd) td {
   background: var(--stripe);
 }
 
-tbody tr {
-  border-radius: 10px;
+/* Overlap each striped cell with the next so no seam shows between them. */
+tbody tr:nth-child(odd) td:not(:last-child) {
+  box-shadow: 1px 0 0 var(--stripe);
+}
+
+tbody td:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+tbody td:last-child {
+  border-radius: 0 10px 10px 0;
 }
 
 .number {
@@ -252,5 +261,168 @@ tbody tr {
 @media (max-width: 800px) {
   .tiles {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.claim-title {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.claim-title h1 {
+  font-size: 2rem;
+}
+
+.claim-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.column {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.column table {
+  margin: 0 -0.9rem;
+  width: calc(100% + 1.8rem);
+}
+
+tfoot th,
+tfoot td {
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.document + .document {
+  margin-top: 1.25rem;
+}
+
+.document .lede {
+  margin: 0;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1.25rem;
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.outcome {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+
+.payment {
+  background: var(--stripe);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
+}
+
+.payment p {
+  margin: 0.25rem 0;
+}
+
+.sign-off {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+select,
+.button {
+  font: inherit;
+  border-radius: 10px;
+  padding: 0.55rem 0.9rem;
+}
+
+select {
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--muted);
+}
+
+.button {
+  border: none;
+  font-weight: 600;
+  color: var(--panel);
+  background: var(--ink);
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.activity {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.activity li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0.75rem;
+}
+
+.activity p {
+  margin: 0.2rem 0 0;
+}
+
+.time {
+  color: var(--muted);
+}
+
+.activity summary {
+  cursor: pointer;
+}
+
+.activity pre {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--stripe);
+  border-radius: 10px;
+  padding: 0.75rem;
+  margin: 0.5rem 0 0;
+}
+
+.working {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.history {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+@media (max-width: 900px) {
+  .claim-grid {
+    grid-template-columns: 1fr;
   }
 }

@@ -12,6 +12,12 @@ const days = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
+const clock = new Intl.DateTimeFormat("en-US", {
+  hour: "numeric",
+  minute: "2-digit",
+  second: "2-digit",
+});
+
 export const STATUS_LABELS: Record<Status, string> = {
   waiting: "Waiting",
   in_progress: "In progress",
@@ -19,7 +25,7 @@ export const STATUS_LABELS: Record<Status, string> = {
   decided: "Decided",
 };
 
-const OUTCOME_LABELS: Record<Outcome, string> = {
+export const OUTCOME_LABELS: Record<Outcome, string> = {
   approve: "Approved",
   decline: "Declined",
   refer: "Referred",
@@ -31,6 +37,10 @@ export function money(amount: number): string {
 
 export function day(isoDate: string): string {
   return days.format(new Date(`${isoDate.slice(0, 10)}T00:00:00Z`));
+}
+
+export function time(isoTime: string): string {
+  return clock.format(new Date(isoTime));
 }
 
 export function label(code: string): string {

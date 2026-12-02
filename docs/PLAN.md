@@ -196,11 +196,11 @@ Each part has its tests beside it, as the skeleton does now (`backend/tests/`, `
 
 **Why.** This is where the team sees each claim in full, the agent's decision and reasons, and its work step by step, as the spec asks. Sign-off is the one action, because the $1,000 rule needs it (see "Notes for your review").
 
-- [ ] Vitest tests cover the decision panel for each outcome, the activity list and the sign-off form. `npm run check:ts` passes, with coverage of 80% or more.
-- [ ] A Playwright test opens CLM-1002 from the queue and shows its story, 6 items with a total of $1,150.00, 3 documents, its policy and its claim history.
-- [ ] A Playwright test plays the agent through the API on its own claim. After `start_claim` the page shows In progress. Steps posted with `add_step` appear one by one without a reload. After a decline is recorded, the decision panel shows the outcome, reason and section, and the queue shows the claim as Decided.
-- [ ] A Playwright test approves a claim at $1,250.00 through the API, and the page shows Waiting for sign-off. `pay_claim` returns 403 and the page still shows no payment. Signing off as Dana Whitfield shows "Paid $1,250.00", "Signed off by Dana Whitfield" and Decided.
-- [ ] With the Playwright MCP server, screenshots of a decided claim and a claim waiting for sign-off, in light and dark mode, follow BRAND.md and show no console errors.
+- [x] Vitest tests cover the decision panel for each outcome, the activity list and the sign-off form. `npm run check:ts` passes, with coverage of 80% or more.
+- [x] A Playwright test opens CLM-1002 from the queue and shows its story, 6 items with a total of $1,150.00, 3 documents, its policy and its claim history.
+- [x] A Playwright test plays the agent through the API on its own claim. After `start_claim` the page shows In progress. Steps posted with `add_step` appear one by one without a reload. After a decline is recorded, the decision panel shows the outcome, reason and section, and the queue shows the claim as Decided.
+- [x] A Playwright test approves a claim at $1,250.00 through the API, and the page shows Waiting for sign-off. `pay_claim` returns 403 and the page still shows no payment. Signing off as Dana Whitfield shows "Paid $1,250.00", "Signed off by Dana Whitfield" and Decided.
+- [x] With the Playwright MCP server, screenshots of a decided claim and a claim waiting for sign-off, in light and dark mode, follow BRAND.md and show no console errors.
 
 ## Phase 6: The pilot end to end
 

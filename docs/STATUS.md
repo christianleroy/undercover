@@ -1,6 +1,6 @@
 # Status
 
-The claims pilot is being built from `docs/PLAN.md`. Phases 1 to 4 of 6 are done.
+The claims pilot is being built from `docs/PLAN.md`. Phases 1 to 5 of 6 are done.
 
 ## What's built
 
@@ -14,8 +14,9 @@ The claims pilot is being built from `docs/PLAN.md`. Phases 1 to 4 of 6 are done
 - `dashboard/`: React, Vite and TypeScript, styled from `docs/BRAND.md` in light and dark mode.
   - The queue (`/`) shows the count of claims in each status and every claim in queue order with its status and decision. It refreshes every 2 seconds.
   - The agent's instructions (`/instructions`) are shown read only.
-  - A claim's page (`/claims/<id>`) is a placeholder for now.
-- `e2e/`: Playwright tests of the queue and the instructions. They run on their own servers (backend on port 8001, dashboard on 5174) and their own database, `backend/undercover-e2e.db`, rebuilt each run. So `npm run e2e` never changes the data in `npm run dev` and can run alongside it.
+  - A claim's page (`/claims/<id>`) shows the claim in full: the story, the items, the documents, the policy and the customer's claim history. It also shows the agent's decision with its reason, section and payment, and the agent's work step by step. It refreshes every second while the claim is waiting or in progress.
+  - When a payout is over $1,000, a handler is chosen on the claim's page and signs off, which pays the claim.
+- `e2e/`: Playwright tests of the queue, the instructions and a claim's page. They play the agent through the API, including a payment over $1,000 that is refused until a handler signs off. They run on their own servers (backend on port 8001, dashboard on 5174) and their own database, `backend/undercover-e2e.db`, rebuilt each run. So `npm run e2e` never changes the data in `npm run dev` and can run alongside it.
 
 ## How to run it
 

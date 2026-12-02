@@ -1,16 +1,21 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 interface Polled<T> {
   data?: T;
   error?: string;
 }
 
-/** Load data now and again every `everyMs`, or just once when it's null. */
+/**
+ * Load data now, then again every so many milliseconds. `every` sees the
+ * latest data and returns the interval, or null to stop polling.
+ */
 export function usePoll<T>(
   load: () => Promise<T>,
-  everyMs: number | null,
-): Polled<T> {
+  every: (latest: T | undefined) => number | null,
+): Polled<T> & { reload: () => void } {
   const [polled, setPolled] = useState<Polled<T>>({});
+  const [version, setVersion] = useState(0);
+  const everyMs = every(polled.data);
 
   useEffect(() => {
     let live = true;
@@ -32,7 +37,11 @@ export function usePoll<T>(
       live = false;
       clearInterval(timer);
     };
-  }, [load, everyMs]);
+  }, [load, everyMs, version]);
 
-  return polled;
+  const reload = useCallback(() => {
+    setVersion((v) => v + 1);
+  }, []);
+
+  return { ...polled, reload };
 }

@@ -65,9 +65,12 @@ it("says when the instructions can't be loaded", async () => {
   );
 });
 
-it("shows a claim's page from its address", () => {
+it("shows an unknown claim's address as missing", async () => {
   stubApi({});
-  renderAt("/claims/CLM-1002");
-  expect(screen.getByRole("heading", { name: "CLM-1002" })).toBeDefined();
+  renderAt("/claims/CLM-9999");
+  expect(screen.getByText("Loading CLM-9999...")).toBeDefined();
+  expect((await screen.findByRole("alert")).textContent).toBe(
+    "No route /claims/CLM-9999",
+  );
   expect(screen.getByRole("link", { name: "Back to the queue" })).toBeDefined();
 });

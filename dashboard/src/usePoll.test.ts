@@ -9,7 +9,7 @@ afterEach(() => {
 it("loads now and again on each interval", async () => {
   vi.useFakeTimers();
   const load = vi.fn().mockResolvedValueOnce("first").mockResolvedValue("next");
-  const { result, unmount } = renderHook(() => usePoll(load, 1000));
+  const { result, unmount } = renderHook(() => usePoll(load, () => 1000));
   await act(() => vi.advanceTimersByTimeAsync(0));
   expect(result.current.data).toBe("first");
   await act(() => vi.advanceTimersByTimeAsync(1000));
@@ -26,14 +26,30 @@ it("keeps the last data when a load fails", async () => {
     .fn()
     .mockResolvedValueOnce("first")
     .mockRejectedValue(new Error("offline"));
-  const { result } = renderHook(() => usePoll(load, 1000));
+  const { result } = renderHook(() => usePoll(load, () => 1000));
   await act(() => vi.advanceTimersByTimeAsync(1000));
-  expect(result.current).toEqual({ data: "first", error: "offline" });
+  expect(result.current).toMatchObject({ data: "first", error: "offline" });
 });
 
 it("reports a failure that isn't an Error", async () => {
   const load = vi.fn().mockRejectedValue("down");
-  const { result } = renderHook(() => usePoll(load, null));
+  const { result } = renderHook(() => usePoll(load, () => null));
   await act(() => Promise.resolve());
   expect(result.current.error).toBe("down");
+});
+
+it("stops polling when told to, and reloads on request", async () => {
+  vi.useFakeTimers();
+  const load = vi.fn().mockResolvedValue("done");
+  const { result } = renderHook(() =>
+    usePoll(load, (latest) => (latest === "done" ? null : 1000)),
+  );
+  await act(() => vi.advanceTimersByTimeAsync(0));
+  await act(() => vi.advanceTimersByTimeAsync(5000));
+  expect(load).toHaveBeenCalledTimes(2);
+  act(() => {
+    result.current.reload();
+  });
+  await act(() => vi.advanceTimersByTimeAsync(0));
+  expect(load).toHaveBeenCalledTimes(3);
 });
